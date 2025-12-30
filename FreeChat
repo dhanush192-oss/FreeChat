@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>4‑Digit Code Chat</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .box {
+      background: #020617;
+      padding: 20px;
+      border-radius: 10px;
+      width: 320px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      background: #6366f1;
+      color: white;
+      cursor: pointer;
+    }
+    #chat {
+      display: none;
+    }
+    #messages {
+      height: 200px;
+      overflow-y: auto;
+      background: #020617;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #1e293b;
+    }
+    .msg {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div id="join">
+      <h3>Enter 4‑Digit Code</h3>
+      <input id="code" maxlength="4" placeholder="1234" />
+      <button onclick="joinRoom()">Join</button>
+    </div><div id="chat">
+  <h3>Private Chat</h3>
+  <div id="messages"></div>
+  <input id="messageInput" placeholder="Type a message..." />
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+  </div>  <script>
+    let roomCode = null;
+    const rooms = {};
+
+    function joinRoom() {
+      const code = document.getElementById('code').value;
+      if (code.length !== 4) {
+        alert('Enter a 4‑digit code');
+        return;
+      }
+      roomCode = code;
+      rooms[roomCode] = rooms[roomCode] || [];
+      document.getElementById('join').style.display = 'none';
+      document.getElementById('chat').style.display = 'block';
+      renderMessages();
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('messageInput');
+      if (!input.value) return;
+      rooms[roomCode].push(input.value);
+      input.value = '';
+      renderMessages();
+    }
+
+    function renderMessages() {
+      const messagesDiv = document.getElementById('messages');
+      messagesDiv.innerHTML = '';
+      rooms[roomCode].forEach(msg => {
+        const div = document.createElement('div');
+        div.className = 'msg';
+        div.textContent = msg;
+        messagesDiv.appendChild(div);
+      });
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+  </script></body>
+</html>
